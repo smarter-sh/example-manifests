@@ -1,9 +1,10 @@
 # Proxies
 
 Built-in Proxy manifests, which every platform applies for its admin, so that every account may use them. Each one
-names one of the platform's built-in Providers, and the Secret that holds its API key, which the platform creates
-from its environment, e.g. `openai` and `openai_api_key` from `APP_PROVIDER_OPENAI_API_KEY`. On a platform without a provider's
-API key, its Proxy isn't applied, and the platform reports it.
+names one of the platform's built-in Providers, and the Secret that holds its API key, e.g. `openai` and
+`openai_api_key`. The platform creates the Secret from its bootstrap secret of the same name: the file
+`bootstrap-secrets/openai_api_key` locally, or the Helm chart's `bootstrapSecrets.openai_api_key` on Kubernetes. On
+a platform without a provider's API key, its Proxy isn't applied, and the platform reports it.
 
 Each one allows only its provider's inference endpoints, e.g. chat completions, embeddings and models, so that the
 platform's provider accounts' files, fine-tuning jobs, batches and settings can't be reached through it.

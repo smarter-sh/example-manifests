@@ -10,7 +10,7 @@ Example plugins, one folder per kind:
 | [`image-search/`](image-search/) | `ImageSearchPlugin` | Image search: photographs, diagrams, SVGs, and kid-friendly images |
 
 The search plugins name the Secret that holds their search API key, e.g. `brave_search_api_key` or
-`tavily_api_key`, which the platform creates from its environment.
+`tavily_api_key`, which the platform creates from its bootstrap secret of the same name.
 
 Every platform applies them for its admin, and each new account gets its own copy. The SqlPlugin and ApiPlugin
 examples are in the Stackademy repository, https://github.com/smarter-sh/stackademy, with the connections that they
