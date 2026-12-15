@@ -2,7 +2,7 @@
 # The Smarter Project's GitHub repository smarter-sh/smarter-cli, through the public tools of this
 # platform's MCPServer, which indexes the repository from GitHub every hour.
 # Repository: https://github.com/smarter-sh/smarter-cli
-# Documentation: https://docs.smarter.sh/en/latest/smarter-platform/smarter-project-mcp-server.html
+# Documentation: https://docs.smarter.sh/smarter-platform/system-administration/tools/mcpserver.html#public-tools
 #
 # The MCPServer serves its public tools at one endpoint per repository, so this client reads only
 # smarter-sh/smarter-cli.
@@ -30,7 +30,7 @@ metadata:
     - github
     - code
   annotations:
-    smarter.sh/mcpclient/documentation: https://docs.smarter.sh/en/latest/smarter-platform/smarter-project-mcp-server.html
+    smarter.sh/mcpclient/documentation: https://docs.smarter.sh/smarter-platform/system-administration/tools/mcpserver.html#public-tools
     smarter.sh/mcpclient/repository: https://github.com/smarter-sh/smarter-cli
 spec:
   config:

@@ -4,7 +4,7 @@
 # web console, a single-page React app, and the packages it is built from, including Smarter Chat,
 # the chat UI that any web page can embed, published to npm as @smarter.sh/ui-chat.
 # Repository: https://github.com/smarter-sh/smarter-console
-# Documentation: https://docs.smarter.sh/en/latest/smarter-platform/smarter-project-mcp-server.html
+# Documentation: https://docs.smarter.sh/smarter-platform/system-administration/tools/mcpserver.html#public-tools
 #
 # The MCPServer serves its public tools at one endpoint per repository, so this client reads only
 # smarter-sh/smarter-console.
@@ -32,7 +32,7 @@ metadata:
     - github
     - code
   annotations:
-    smarter.sh/mcpclient/documentation: https://docs.smarter.sh/en/latest/smarter-platform/smarter-project-mcp-server.html
+    smarter.sh/mcpclient/documentation: https://docs.smarter.sh/smarter-platform/system-administration/tools/mcpserver.html#public-tools
     smarter.sh/mcpclient/repository: https://github.com/smarter-sh/smarter-console
 spec:
   config:

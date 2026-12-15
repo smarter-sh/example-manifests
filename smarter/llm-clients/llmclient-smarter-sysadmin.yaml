@@ -9,7 +9,7 @@
 # It is staff-only (spec.config.prompt.staffOnly: true): only the staff users of the Smarter account
 # can see it, in the Prompt Engineer Workbench, and the staff-only endpoint answers nobody else. It is
 # applied to the Smarter account only, never copied into other accounts, and never deployed.
-# Documentation: https://docs.smarter.sh/en/latest/smarter-platform/smarter-operations-mcp-server.html
+# Documentation: https://docs.smarter.sh/smarter-platform/system-administration/tools/mcpserver.html#staff-only-tools
 apiVersion: smarter.sh/v1
 kind: LLMClient
 metadata:
@@ -39,7 +39,7 @@ spec:
       - A user says their prompt failed with a system error an hour ago. What happened?
       - A user says their login isn't working. What should I check, and what can I tell them?
       appFileAttachment: false
-      appInfoUrl: https://docs.smarter.sh/en/latest/smarter-platform/smarter-operations-mcp-server.html
+      appInfoUrl: https://docs.smarter.sh/smarter-platform/system-administration/tools/mcpserver.html#staff-only-tools
       appName: Smarter Sysadmin
       appPlaceholder: Ask me about this platform's health, its logs, or a user's problem...
       appWelcomeMessage: Welcome! Ask me how this platform is doing, or paste a help desk question, and I'll find out what happened.

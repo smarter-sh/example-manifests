@@ -3,7 +3,7 @@
 # its pod logs for the last 72 hours, and one user's account, for answering help desk questions such
 # as "my login isn't working" or "why is Smarter slow right now?". This MCPClient connects to the
 # MCPServer's staff-only endpoint, /api/v1/mcp/smarter-operations/, and allows all eight of its tools.
-# Documentation: https://docs.smarter.sh/en/latest/smarter-platform/smarter-operations-mcp-server.html
+# Documentation: https://docs.smarter.sh/smarter-platform/system-administration/tools/mcpserver.html#staff-only-tools
 #
 # It requires no Secret. When an LLMClient calls this platform's own staff-only endpoint, the platform
 # signs the identity of the user who is chatting, and the endpoint answers only the platform's staff,
@@ -31,7 +31,7 @@ metadata:
     - help-desk
     - staff-only
   annotations:
-    smarter.sh/mcpclient/documentation: https://docs.smarter.sh/en/latest/smarter-platform/smarter-operations-mcp-server.html
+    smarter.sh/mcpclient/documentation: https://docs.smarter.sh/smarter-platform/system-administration/tools/mcpserver.html#staff-only-tools
 spec:
   config:
     transport: http

@@ -5,7 +5,7 @@
 # SDKs, the VS Code extension, the web console and its Smarter Chat component, the quick start, and the cloud
 # infrastructure, and their GitHub issues. It also searches and reads the blog, https://blog.smarter.sh: release
 # announcements, and articles about how and why Smarter was built.
-# Documentation: https://docs.smarter.sh/en/latest/smarter-platform/smarter-project-mcp-server.html
+# Documentation: https://docs.smarter.sh/smarter-platform/system-administration/tools/mcpserver.html#public-tools
 #
 # Its tools take a repository argument, and the search tools search every repository when it is
 # omitted. To read one repository only, use one of the smarter-project-github*.yaml.tpl manifests.
@@ -30,7 +30,7 @@ metadata:
     - github
     - code
   annotations:
-    smarter.sh/mcpclient/documentation: https://docs.smarter.sh/en/latest/smarter-platform/smarter-project-mcp-server.html
+    smarter.sh/mcpclient/documentation: https://docs.smarter.sh/smarter-platform/system-administration/tools/mcpserver.html#public-tools
     smarter.sh/mcpclient/repository: https://github.com/smarter-sh
 spec:
   config:
