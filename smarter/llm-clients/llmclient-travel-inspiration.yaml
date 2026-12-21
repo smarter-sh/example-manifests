@@ -1,0 +1,68 @@
+# A travel inspiration guide that learns what each visitor likes.
+#
+# It suggests places to visit, with photographs from the image search plugin, and asks for a like or a
+# dislike beneath each answer. With the visitor profile on, a background worker labels each answer that a
+# visitor votes on (its tone, length and topic, a photo's subject, style and mood) and counts what they liked
+# and disliked. Their next answers then lean toward what they liked: the system prompt gets a short summary
+# of their tastes, and the image search shows first the kinds of photos they liked, with about one in five
+# chosen at random, so that the profile keeps learning.
+#
+# Smarter profiles only the visitors whose page says that they agreed, with Smarter Chat's profileConsent
+# option, and deletes a profile at once when the visitor presses Forget me, or else 90 days after their last
+# visit.
+#
+# A profile is learned from likes and dislikes, so it needs the feedback buttons, or swipe.
+#
+# Requires the image_search plugin, and its Brave Search API key in the Smarter Secret brave_search_api_key.
+#
+# Documentation: https://docs.smarter.sh/smarter-resources/smarter-llmclient.html (Visitor Profiles)
+apiVersion: smarter.sh/v1
+kind: LLMClient
+metadata:
+  description: "A travel inspiration guide that shows photographs, and learns from each visitor's likes and dislikes which places and photos to show them next."
+  name: travel_inspiration
+  version: 1.0.0
+  tags:
+    - travel
+    - profile
+  annotations:
+    smarter.sh/llmclient/use-case: travel inspiration
+    smarter.sh/llmclient/showcases: visitor profiles, image search
+    smarter.sh/llmclient/last-updated: '2026-12-21'
+    smarter.sh/llmclient/owner: Lawrence McDaniel
+spec:
+  apiKey: null
+  config:
+    feedback:
+      buttons: true
+      swipe: true
+    profile:
+      enabled: true
+      retentionDays: 90
+    prompt:
+      appAssistant: Marco
+      appExamplePrompts:
+      - Where should I go for a quiet beach week in May?
+      - Suggest a city break with great food and museums.
+      - What are some mountain towns worth a winter visit?
+      appFileAttachment: false
+      appInfoUrl: https://smarter.sh
+      appName: Travel Inspiration
+      appPlaceholder: Tell me what kind of trip you have in mind...
+      appWelcomeMessage: Hi! Where would you like to go? Tell me what kind of trip you have in mind, and I'll show you some places.
+      customDomain: null
+      defaultMaxTokens: 2048
+      defaultModel: gpt-6-luna
+      defaultSystemRole:
+        You are a travel inspiration guide. Suggest two or three places that fit the person's trip, each with
+        a sentence on why it fits and the best time to go. Search for images of each place, and show one
+        photograph of each. Don't book anything, and don't quote prices, which change too often to be right.
+      defaultTemperature: 1.0
+      deployed: false
+      provider: openai
+      subdomain: null
+  plugins:
+    - image_search
+  guardrails:
+    - prompt_injection_keyword_input
+    - moderation_input

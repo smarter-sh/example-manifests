@@ -14,6 +14,10 @@ triage that routes each request to a team.
 [`llmclient-study-tutor.yaml`](llmclient-study-tutor.yaml) runs an A/B test of its own system prompt
 (`spec.config.experiment`): one answer in five is shown twice, side by side, and the student picks the better one.
 
+[`llmclient-travel-inspiration.yaml`](llmclient-travel-inspiration.yaml) learns what each visitor likes from their
+likes and dislikes (`spec.config.profile`), and shows them first the places and photographs like those they liked, for
+visitors whose page says that they agreed.
+
 They name resources by name, and every one of them is in this repository (plugins, MCPClients, Guardrails) or is one
 of the platform's built-in Providers. Some also list Smarter Extensions, e.g. `weather` or `calculator`, which the
 platform installs from the Smarter extensions registry: an LLMClient whose extensions aren't installed is skipped,
