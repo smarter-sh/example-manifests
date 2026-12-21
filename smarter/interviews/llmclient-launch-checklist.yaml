@@ -1,0 +1,43 @@
+---
+# A checklist to go through before an LLMClient goes live. Each check passes, fails or doesn't apply, a failure
+# needs a note that says what is wrong, and a failed check leads to a follow-up. At the end, Smarter lists the
+# failures.
+#
+# Use it in any LLMClient with spec.config.interview: llmclient_launch_checklist.
+# Documentation: https://docs.smarter.sh/smarter-resources/smarter-interview.html
+apiVersion: smarter.sh/v1
+kind: Interview
+metadata:
+  name: llmclient_launch_checklist
+  description: The checks to make before an LLMClient goes live, from its Guardrails to its budget.
+  version: 1.0.0
+  tags:
+    - checklist
+    - governance
+  annotations:
+    smarter.sh/interview/audience: prompt engineers
+spec:
+  mode: checklist
+  steps:
+    - name: guardrails
+      type: check
+      prompt: The LLMClient screens its input for prompt injection, and redacts personal data and secrets.
+    - name: example_prompts
+      type: check
+      prompt: Every example prompt works, and each one shows something that the LLMClient can do.
+      next:
+        - when: [fail]
+          goTo: example_prompts_owner
+        - goTo: tools
+    - name: example_prompts_owner
+      type: field
+      prompt: Who will fix the example prompts, and by when?
+    - name: tools
+      type: check
+      prompt: Each plugin and MCP server that the LLMClient uses answers, and returns what its prompt expects.
+    - name: budget
+      type: check
+      prompt: A Budget limits what the LLMClient can spend.
+    - name: owner
+      type: check
+      prompt: The LLMClient's annotations name its owner, and when it was last updated.

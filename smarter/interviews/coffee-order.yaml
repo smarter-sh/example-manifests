@@ -1,0 +1,59 @@
+---
+# A coffee bar's menu, as an order. The person picks drinks and pastries, up to each item's maximum, then sees
+# the lines and the total and confirms them. The record, with the order's lines and total, is saved with the run.
+#
+# To send the order to a shop, add submit.tool with the name of one of the LLMClient's tools, e.g. an ApiPlugin
+# that calls the shop's ordering api. The coffee_bar LLMClient uses this Interview.
+# Documentation: https://docs.smarter.sh/smarter-resources/smarter-interview.html
+apiVersion: smarter.sh/v1
+kind: Interview
+metadata:
+  name: coffee_order
+  description: Takes a coffee bar order from a priced menu, and shows the total before the person confirms it.
+  version: 1.0.0
+  tags:
+    - order
+    - menu
+  annotations:
+    smarter.sh/interview/currency: USD
+spec:
+  mode: order
+  order:
+    currency: USD
+  steps:
+    - name: drinks
+      type: multipleChoice
+      prompt: Which drinks would you like?
+      options:
+        - text: Espresso
+          price: 3
+          maxQuantity: 4
+        - text: Cappuccino
+          price: 4.5
+          maxQuantity: 4
+        - text: Oat milk latte
+          price: 5
+          maxQuantity: 4
+        - text: Iced tea
+          price: 3.5
+          maxQuantity: 4
+    - name: pastries
+      type: multipleChoice
+      prompt: Anything to eat?
+      options:
+        - text: Croissant
+          price: 3.25
+          maxQuantity: 6
+        - text: Blueberry muffin
+          price: 3.5
+          maxQuantity: 6
+        - text: Banana bread
+          price: 4
+          maxQuantity: 6
+    - name: pickup_name
+      type: field
+      prompt: What name should we call when your order is ready?
+    - name: notes
+      type: field
+      required: false
+      prompt: Anything we should know, such as an allergy? Leave it empty if not.

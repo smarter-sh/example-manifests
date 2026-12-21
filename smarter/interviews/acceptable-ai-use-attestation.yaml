@@ -1,0 +1,39 @@
+---
+# A signed attestation of an organization's acceptable use policy for AI. A signed-in person agrees to each
+# statement by typing their full name, and the record keeps the statement as it was shown, the name, the
+# Interview's version and the time. An anonymous chat session is asked to sign in first.
+#
+# Use it in an LLMClient with spec.config.interview: acceptable_ai_use_attestation, e.g. one that every employee
+# opens on their first day. Change the statements to your own policy's, and raise metadata.version when you do.
+# Documentation: https://docs.smarter.sh/smarter-resources/smarter-interview.html
+apiVersion: smarter.sh/v1
+kind: Interview
+metadata:
+  name: acceptable_ai_use_attestation
+  description: A signed attestation of an organization's acceptable use policy for AI.
+  version: 1.0.0
+  tags:
+    - attestation
+    - governance
+    - policy
+  annotations:
+    smarter.sh/interview/audience: employees
+spec:
+  mode: attestation
+  steps:
+    - name: policy
+      type: content
+      prompt: >
+        Our acceptable use policy for AI asks three things of you. Read each one, and type your full name to agree
+        to it.
+    - name: confidential_data
+      type: attest
+      prompt: >
+        I will not paste customer data, personal data or confidential documents into an AI tool that the company
+        has not approved.
+    - name: review
+      type: attest
+      prompt: I will review what an AI tool writes before I send it, publish it or act on it, and I am responsible for it.
+    - name: disclosure
+      type: attest
+      prompt: I will say so when work that I hand in or publish was written mostly by an AI tool.

@@ -1,0 +1,44 @@
+---
+# Books a session in a tutor's office hours. The LLM fills in the times when the person reaches the step, from
+# the office_hours_calendar plugin, then the person confirms one, and leaves an email address for the invitation.
+#
+# Its generated step needs an LLMClient with the office_hours_calendar plugin, as the office_hours LLMClient has.
+# To book the time in a real calendar, add submit.tool with the name of a tool that does, e.g. a calendar
+# MCP server's.
+# Documentation: https://docs.smarter.sh/smarter-resources/smarter-interview.html
+apiVersion: smarter.sh/v1
+kind: Interview
+metadata:
+  name: office_hours_booking
+  description: Books a session in a tutor's office hours, at a free time that the LLM looks up.
+  version: 1.0.0
+  tags:
+    - booking
+    - education
+  annotations:
+    smarter.sh/interview/tools: office_hours_calendar
+spec:
+  mode: booking
+  steps:
+    - name: topic
+      type: multipleChoice
+      prompt: What would you like help with?
+      options:
+        - An assignment
+        - A topic from class
+        - My project
+        - Something else
+    - name: slot
+      type: multipleChoice
+      prompt: When would you like to meet?
+      options:
+        - Monday at 10:00
+        - Wednesday at 14:00
+      generate:
+        instructions: >
+          Look up the free office hours with the office_hours_calendar tool, and offer up to four of them, each
+          with its day, time and tutor.
+    - name: email
+      type: field
+      format: email
+      prompt: Where should we send the invitation?

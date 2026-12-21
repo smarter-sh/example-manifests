@@ -6,7 +6,7 @@
 [![Slack](https://img.shields.io/badge/Slack-The%20Smarter%20Project-4A154B?logo=slack&logoColor=white)](https://join.slack.com/t/thesmarterproject/shared_invite/zt-4f0t6v46q-e2c5Of4hS4fBr_XwfQARCw)
 
 **The shared, community-supported collection of example [Smarter](https://smarter.sh) manifests: LLMClients,
-plugins, MCPClients, Guardrails, Proxies, LLMHosts, Vectorstores, Budgets and more, ready to apply, read and copy.**
+plugins, MCPClients, Interviews, Guardrails, Proxies, LLMHosts, Vectorstores, Budgets and more, ready to apply, read and copy.**
 
 Every Smarter resource is described by a **manifest**: a small YAML file, in the Smarter Application Manifest (SAM)
 format, that says what the resource should be. This repository holds working examples of every kind, and every
@@ -34,11 +34,12 @@ The manifests are in [`smarter/`](smarter/), one folder per kind. Each folder ha
 | [`smarter/budgets/`](smarter/budgets/)                           | `Budget`            | Spending limits on accounts, Providers, Proxies, compute and users. Detached: they enforce nothing |     6 |
 | [`smarter/custom-domains/`](smarter/custom-domains/)             | `CustomDomain`      | `example.com`, whose verification is expected to fail                                              |     1 |
 | [`smarter/guardrails/`](smarter/guardrails/)                     | `Guardrail`         | Moderation, prompt injection, personal data and secrets, profanity, off-topic, and more            |    19 |
-| [`smarter/llm-clients/`](smarter/llm-clients/)                   | `LLMClient`         | Chat assistants, from a minimal one to agents that combine plugins, MCPClients and Guardrails      |    25 |
+| [`smarter/interviews/`](smarter/interviews/)                     | `Interview`         | Structured conversations, one in each mode: a quiz, a survey, an order, a booking, a poll, ...     |     9 |
+| [`smarter/llm-clients/`](smarter/llm-clients/)                   | `LLMClient`         | Chat assistants, from a minimal one to agents that combine plugins, MCPClients and Guardrails      |    30 |
 | [`smarter/llmhost-computes/`](smarter/llmhost-computes/)         | `LLMHostCompute`    | The kinds of node that self-hosted models run on, from a small CPU node to eight H100s             |     7 |
 | [`smarter/llmhosts/`](smarter/llmhosts/)                         | `LLMHost`           | Self-hosted open-weight models, on every inference engine that Smarter supports                    |    24 |
 | [`smarter/mcp-clients/`](smarter/mcp-clients/)                   | `MCPClient`         | Popular remote MCP servers, and the platform's own MCPServer (templates)                          |    29 |
-| [`smarter/plugins/static/`](smarter/plugins/static/)             | `Plugin`            | Plugins that answer from data in the manifest                                                      |     2 |
+| [`smarter/plugins/static/`](smarter/plugins/static/)             | `Plugin`            | Plugins that answer from data in the manifest                                                      |     3 |
 | [`smarter/plugins/skill/`](smarter/plugins/skill/)               | `SkillPlugin`       | Skills: code review, meeting notes, SQL analysis, PDF files, and more                              |     7 |
 | [`smarter/plugins/websearch/`](smarter/plugins/websearch/)       | `WebsearchPlugin`   | Web search and web page reading                                                                    |     7 |
 | [`smarter/plugins/image-search/`](smarter/plugins/image-search/) | `ImageSearchPlugin` | Image search: photographs, diagrams, SVGs, and kid-friendly images                                 |     5 |

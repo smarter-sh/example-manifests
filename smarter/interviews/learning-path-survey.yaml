@@ -1,0 +1,60 @@
+---
+# A survey that recommends a learning path. The LLM fills in two of its steps when the person reaches them,
+# with the courses and modules that it finds on Microsoft Learn, so the choices are always ones that exist.
+#
+# Its generated steps need an LLMClient with the microsoft_learn MCPClient, which requires no Secret, as the
+# learning_path_advisor LLMClient has.
+# Documentation: https://docs.smarter.sh/smarter-resources/smarter-interview.html
+apiVersion: smarter.sh/v1
+kind: Interview
+metadata:
+  name: learning_path_survey
+  description: Asks what a person wants to learn, then offers real Microsoft Learn training that the LLM looks up.
+  version: 1.0.0
+  tags:
+    - survey
+    - education
+    - mcp
+  annotations:
+    smarter.sh/interview/tools: microsoft_learn
+spec:
+  mode: survey
+  steps:
+    - name: welcome
+      type: content
+      prompt: A few questions, and I'll suggest a learning path made of real, free training.
+    - name: goal
+      type: multipleChoice
+      prompt: What would you like to be able to do?
+      options:
+        - Build AI applications
+        - Analyze data
+        - Run applications in the cloud
+        - Automate my work
+      allowOther: true
+    - name: experience
+      type: rating
+      prompt: How much programming have you done, from 1 (none) to 5 (a lot)?
+    - name: style
+      type: pair
+      prompt: Which suits you better?
+      options:
+        - Short modules that I can finish in an hour
+        - A complete learning path over several weeks
+    - name: first_course
+      type: multipleChoice
+      prompt: Which of these would you like to start with?
+      options:
+        - An introduction to the subject
+        - A hands-on project
+      generate:
+        instructions: >
+          Search Microsoft Learn for three training modules or learning paths that suit the person's goal, their
+          experience and the format that they chose. Offer each one by its title alone.
+    - name: closing
+      type: content
+      prompt: Thank you. Your answers are saved.
+      generate:
+        instructions: >
+          Thank the person, name the training that they chose, and give its Microsoft Learn link, which you found
+          when you looked it up.

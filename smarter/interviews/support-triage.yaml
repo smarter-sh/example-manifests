@@ -1,0 +1,52 @@
+---
+# Routes a support request to the team that handles it. Each answer leads to the next question, and every path
+# ends at an outcome, which tells the person what happens next and records where the request goes.
+#
+# Use it in an LLMClient with spec.config.interview: support_triage, as the help_desk LLMClient does. To open a
+# ticket, add submit.tool with the name of a tool that creates one, e.g. an issue tracker MCP server's.
+# Documentation: https://docs.smarter.sh/smarter-resources/smarter-interview.html
+apiVersion: smarter.sh/v1
+kind: Interview
+metadata:
+  name: support_triage
+  description: Asks a few questions about a support request, and routes it to billing, operations or support.
+  version: 1.0.0
+  tags:
+    - triage
+    - customer-support
+  annotations:
+    smarter.sh/interview/routes: billing, operations, support
+spec:
+  mode: triage
+  steps:
+    - name: kind
+      type: multipleChoice
+      prompt: What is your request about?
+      options:
+        - My site or application is down
+        - A bill or a payment
+        - How to do something
+      next:
+        - when: [My site or application is down]
+          goTo: since_when
+        - when: [A bill or a payment]
+          goTo: billing
+        - goTo: describe
+    - name: since_when
+      type: field
+      prompt: Since when has it been down? A time and a time zone help us.
+    - name: outage
+      type: outcome
+      prompt: The operations team has been paged, and will update you within 15 minutes.
+      route: operations
+    - name: billing
+      type: outcome
+      prompt: The billing team will write to you within one business day.
+      route: billing
+    - name: describe
+      type: text
+      prompt: What are you trying to do, and what happens when you try?
+    - name: how_to
+      type: outcome
+      prompt: A support engineer will answer you within one business day.
+      route: support

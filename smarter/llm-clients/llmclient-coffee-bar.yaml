@@ -1,0 +1,44 @@
+apiVersion: smarter.sh/v1
+kind: LLMClient
+metadata:
+  description: "A coffee bar's ordering assistant, which takes an order from a priced menu and shows the total before the customer confirms it."
+  name: coffee_bar
+  version: 1.0.0
+  tags:
+    - order
+    - retail
+  annotations:
+    smarter.sh/llmclient/use-case: ordering from a menu
+    smarter.sh/llmclient/showcases: Interview
+    smarter.sh/llmclient/last-updated: '2026-12-20'
+    smarter.sh/llmclient/owner: Lawrence McDaniel
+spec:
+  apiKey: null
+  config:
+    interview: coffee_order
+    prompt:
+      appAssistant: Bea
+      appExamplePrompts:
+      - Which of your drinks has the least caffeine?
+      - Do you have anything without dairy?
+      - What goes well with a cappuccino?
+      appFileAttachment: false
+      appInfoUrl: https://smarter.sh
+      appName: Coffee Bar
+      appPlaceholder: Ask about the menu...
+      appWelcomeMessage: Welcome! Let's get your order started.
+      customDomain: null
+      defaultMaxTokens: 2048
+      defaultModel: gpt-6-luna
+      defaultSystemRole:
+        You are the friendly ordering assistant of a small coffee bar. The menu has espresso, cappuccino, an oat
+        milk latte, iced tea, croissants, blueberry muffins and banana bread. Answer questions about the menu
+        briefly. You can't take payment; customers pay when they pick up their order.
+      defaultTemperature: 1.0
+      deployed: false
+      provider: openai
+      subdomain: null
+  plugins: []
+  guardrails:
+    - prompt_injection_keyword_input
+    - moderation_input

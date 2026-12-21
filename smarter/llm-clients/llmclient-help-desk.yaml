@@ -1,0 +1,45 @@
+apiVersion: smarter.sh/v1
+kind: LLMClient
+metadata:
+  description: "A help desk that triages each support request with a few questions, routes it to the right team, and tells the customer what happens next."
+  name: help_desk
+  version: 1.0.0
+  tags:
+    - customer-support
+    - triage
+  annotations:
+    smarter.sh/llmclient/use-case: routing support requests
+    smarter.sh/llmclient/showcases: Interview, Guardrail
+    smarter.sh/llmclient/last-updated: '2026-12-20'
+    smarter.sh/llmclient/owner: Lawrence McDaniel
+spec:
+  apiKey: null
+  config:
+    interview: support_triage
+    prompt:
+      appAssistant: Remy
+      appExamplePrompts:
+      - What are your support hours?
+      - How do I update my payment method?
+      - Can I talk to a person?
+      appFileAttachment: false
+      appInfoUrl: https://smarter.sh
+      appName: Help Desk
+      appPlaceholder: How can we help?
+      appWelcomeMessage: A few quick questions, and I'll get your request to the right team.
+      customDomain: null
+      defaultMaxTokens: 2048
+      defaultModel: gpt-6-luna
+      defaultSystemRole:
+        You are the help desk of a web hosting company. Your request has been routed to a team, which will
+        answer the customer. Until then, answer general questions politely and briefly, and never promise a
+        refund, a credit or a date that the team hasn't given.
+      defaultTemperature: 1.0
+      deployed: false
+      provider: openai
+      subdomain: null
+  plugins: []
+  guardrails:
+    - prompt_injection_keyword_input
+    - pii_redaction_input
+    - secrets_redaction_input

@@ -6,6 +6,11 @@ support agent, a research analyst, a data analyst, a repository explorer, a math
 more. [`llmclient-smarter-chat-demo.yaml`](llmclient-smarter-chat-demo.yaml) shows off what the chat window displays:
 animated SVG artwork, mermaid diagrams and charts, math, code, JSON, CSV tables, manifests, GIFs, audio and video.
 
+Five of them start each new chat with an [Interview](../interviews/): `prompt_coach` with a graded quiz,
+`learning_path_advisor` with a survey whose choices it looks up on Microsoft Learn's MCP server, `coffee_bar` with an
+order from a priced menu, `office_hours` with a booking at a time that a plugin supplies, and `help_desk` with a
+triage that routes each request to a team.
+
 They name resources by name, and every one of them is in this repository (plugins, MCPClients, Guardrails) or is one
 of the platform's built-in Providers. Some also list Smarter Extensions, e.g. `weather` or `calculator`, which the
 platform installs from the Smarter extensions registry: an LLMClient whose extensions aren't installed is skipped,
