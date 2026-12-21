@@ -3,7 +3,7 @@
 Built-in Guardrail manifests that cover the most common use cases: moderation, prompt injection and jailbreaks,
 personal data and secrets, profanity, script and code injection, off-topic messages, regulated advice, fabricated
 citations, and JSON that's wrapped in a code fence. Each file's name says whether it checks the user's message
-(`-input`) or the LLM's reply (`-output`).
+(`-input`), the LLM's reply (`-output`), or the arguments of the LLM's tool calls before they run (`-arguments`).
 
 Every platform applies them for its admin, so that every account's LLMClients may list them in their
 `spec.guardrails`. They're also examples to copy and adapt, e.g. the scope of `off_topic_input`.
