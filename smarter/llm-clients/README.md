@@ -11,6 +11,9 @@ Five of them start each new chat with an [Interview](../interviews/): `prompt_co
 order from a priced menu, `office_hours` with a booking at a time that a plugin supplies, and `help_desk` with a
 triage that routes each request to a team.
 
+[`llmclient-study-tutor.yaml`](llmclient-study-tutor.yaml) runs an A/B test of its own system prompt
+(`spec.config.experiment`): one answer in five is shown twice, side by side, and the student picks the better one.
+
 They name resources by name, and every one of them is in this repository (plugins, MCPClients, Guardrails) or is one
 of the platform's built-in Providers. Some also list Smarter Extensions, e.g. `weather` or `calculator`, which the
 platform installs from the Smarter extensions registry: an LLMClient whose extensions aren't installed is skipped,
