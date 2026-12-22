@@ -2,17 +2,18 @@
 
 Example LLMClients, from a minimal one, [`llmclient-simple.yaml`](llmclient-simple.yaml), and pass-throughs to
 OpenAI, Google AI and Meta AI, to assistants that combine plugins, MCPClients, extensions and Guardrails: a customer
-support agent, a research analyst, a data analyst, a repository explorer, a math tutor, a Smarter developer, and
+support agent, a research analyst, a repository explorer, a math tutor, a Smarter developer, and
 more. [`llmclient-smarter-chat-demo.yaml`](llmclient-smarter-chat-demo.yaml) shows off what the chat window displays:
 animated SVG artwork, mermaid diagrams and charts, math, code, JSON, CSV tables, manifests, GIFs, audio and video.
 
-Five of them start each new chat with an [Interview](../interviews/): `prompt_coach` with a graded quiz,
-`learning_path_advisor` with a survey whose choices it looks up on Microsoft Learn's MCP server, `coffee_bar` with an
-order from a priced menu, `office_hours` with a booking at a time that a plugin supplies, and `help_desk` with a
-triage that routes each request to a team.
+Two of them start each new chat with an [Interview](../interviews/): `coffee_bar` with an order from a priced menu,
+and `help_desk` with a triage that routes each request to a team.
 
-[`llmclient-study-tutor.yaml`](llmclient-study-tutor.yaml) runs an A/B test of its own system prompt
-(`spec.config.experiment`): one answer in five is shown twice, side by side, and the student picks the better one.
+The LLMClients of a school, which teach and serve students, are in
+[Stackademy](https://github.com/smarter-sh/stackademy/tree/main/data/manifests), the fictional code academy: a
+prompt engineering coach with a graded quiz (`prompt_coach`), a learning path advisor (`learning_path_advisor`), an
+office hours desk (`office_hours`), a study tutor that A/B tests its own system prompt (`study_tutor`), an enrollment
+desk (`stackademy_enrollment`), and a data analyst that writes SQL against Stackademy's database (`data_analyst`).
 
 [`llmclient-travel-inspiration.yaml`](llmclient-travel-inspiration.yaml) learns what each visitor likes from their
 likes and dislikes (`spec.config.profile`), and shows them first the places and photographs like those they liked, for
