@@ -10,7 +10,7 @@ Two of them start each new chat with an [Interview](../interviews/): `coffee_bar
 and `help_desk` with a triage that routes each request to a team.
 
 The LLMClients of a school, which teach and serve students, are in
-[Stackademy](https://github.com/smarter-sh/stackademy/tree/main/data/manifests), the fictional code academy: a
+[Stackademy](https://github.com/smarter-sh/stackademy/tree/main/src), the fictional code academy: a
 prompt engineering coach with a graded quiz (`prompt_coach`), a learning path advisor (`learning_path_advisor`), an
 office hours desk (`office_hours`), a study tutor that A/B tests its own system prompt (`study_tutor`), an enrollment
 desk (`stackademy_enrollment`), and a data analyst that writes SQL against Stackademy's database (`data_analyst`).
@@ -37,9 +37,6 @@ another account, and never deployed.
   [`llmclient-smarter-doodle-artist.yaml`](llmclient-smarter-doodle-artist.yaml), which the platform's own code
   prompts: they choose and draw the doodle of the day on the web console's sign-in page. The editor answers with
   JSON, and the artist with SVG.
-- [`llmclient-smarter-llm-price-checker.yaml`](llmclient-smarter-llm-price-checker.yaml), which the platform's own
-  code prompts every week with an LLM provider's pricing page: it answers with each model's standard price, as JSON,
-  which keeps the platform's LLM prices up to date.
 
 The Stackademy LLMClients, which use a private database through a SqlPlugin, are in their own repository,
 https://github.com/smarter-sh/stackademy.
