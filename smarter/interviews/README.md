@@ -2,7 +2,7 @@
 
 An Interview is a structured conversation that an LLMClient runs before its ordinary chat: a quiz, a survey, an
 order, a booking, a form, a triage, a signed attestation, a poll or a checklist. The files here show four of those
-nine modes. The other five are in [Stackademy](https://github.com/smarter-sh/stackademy/tree/main/data/manifests/website/interviews),
+nine modes. The other five are in [Stackademy](https://github.com/smarter-sh/stackademy/tree/main/src/frontoffice/interviews),
 the fictional code academy whose student website uses them, with its own courses, instructors and database.
 
 | File                                                                       | Mode          | What it does                                                                 |
