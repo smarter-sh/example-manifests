@@ -53,7 +53,7 @@ repos:
       - id: shellcheck
 
   # Each manifest must match the JSON Schema of its kind. The Smarter platform publishes them, in
-  # https://github.com/smarter-sh/smarter/tree/main/smarter/smarter/apps/api/v1/contract/sam
+  # https://github.com/smarter-sh/smarter/tree/main/smarter/smarter/apps/backoffice/api/v1/contract/sam
   # Each folder holds manifests of one kind.
   # require_serial: pre-commit otherwise splits a hook's files into batches that run in parallel processes, and
   # check-jsonschema's download cache isn't safe for that (up to 0.40.0 at least): one process can read the cached
@@ -67,51 +67,49 @@ repos:
         files: ^smarter/budgets/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/Budget.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/Budget.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate CustomDomain manifests
         files: ^smarter/custom-domains/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/CustomDomain.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/CustomDomain.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate Guardrail manifests
         files: ^smarter/guardrails/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/Guardrail.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/Guardrail.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate Interview manifests
         files: ^smarter/interviews/.*\.ya?ml$
         args:
           - --schemafile
-          # The Interview schema is read from smarter's alpha branch, the one that publishes it until the
-          # platform release that includes Interviews. Then this url changes to main, as the other kinds' do.
-          - https://raw.githubusercontent.com/smarter-sh/smarter/alpha/smarter/smarter/apps/api/v1/contract/sam/Interview.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/Interview.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate LLMClient manifests
         files: ^smarter/llm-clients/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/LLMClient.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/LLMClient.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate LLMHostCompute manifests
         files: ^smarter/llmhost-computes/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/LLMHostCompute.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/LLMHostCompute.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate LLMHost manifests
         files: ^smarter/llmhosts/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/LLMHost.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/LLMHost.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate MCPClient manifests
@@ -121,49 +119,49 @@ repos:
           - --default-filetype
           - yaml
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/MCPClient.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/MCPClient.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate Plugin manifests
         files: ^smarter/plugins/static/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/Plugin.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/Plugin.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate SkillPlugin manifests
         files: ^smarter/plugins/skill/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/SkillPlugin.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/SkillPlugin.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate WebsearchPlugin manifests
         files: ^smarter/plugins/websearch/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/WebsearchPlugin.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/WebsearchPlugin.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate ImageSearchPlugin manifests
         files: ^smarter/plugins/image-search/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/ImageSearchPlugin.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/ImageSearchPlugin.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate Proxy manifests
         files: ^smarter/proxies/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/Proxy.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/Proxy.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate Vectorstore manifests
         files: ^smarter/vectorstores/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/api/v1/contract/sam/Vectorstore.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/Vectorstore.schema.json
 
   # Each LLMClient's system prompt names only the tools of the extensions that it lists.
   # See .github/hooks/check_llmclient_prompts.py.

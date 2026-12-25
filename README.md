@@ -159,7 +159,7 @@ from [`.github/workflows/checks.yml`](.github/workflows/checks.yml). They make s
 - no private key has been committed by mistake;
 - the shell scripts are free of common mistakes ([ShellCheck](https://www.shellcheck.net));
 - **each manifest is a valid manifest of its kind**, checked against the
-  [JSON Schema](https://github.com/smarter-sh/smarter/tree/main/smarter/smarter/apps/api/v1/contract/sam) that
+  [JSON Schema](https://github.com/smarter-sh/smarter/tree/main/smarter/smarter/apps/backoffice/api/v1/contract/sam) that
   Smarter publishes for each kind: every required setting is there, and every value is of the right type. This is
   why each folder holds manifests of a single kind.
 

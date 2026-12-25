@@ -41,13 +41,13 @@ Consequences that matter when you change something:
 - **The platform's admin owns the resources**, and each new account gets its own copy of the plugins and
   LLMClients.
 
-The code is in the platform, if you need detail: `smarter/smarter/apps/account/management/commands/` in
+The code is in the platform, if you need detail: `smarter/smarter/apps/frontoffice/platform_admin/management/commands/` in
 `../smarter` (`load_from_github.py`, `initialize_platform.py`), and its `smarter-management-commands` skill.
 
 ## Where a kind's fields come from
 
 The platform publishes, for each kind, `<Kind>.schema.json` and `<Kind>.example.json` in
-`smarter/smarter/apps/api/v1/contract/sam/`. Read them in `../smarter` when the checkout is there, or on GitHub.
+`smarter/smarter/apps/backoffice/api/v1/contract/sam/`. Read them in `../smarter` when the checkout is there, or on GitHub.
 
 - The `check-jsonschema` hooks validate each folder against the schema **on smarter's `main` branch**, fetched at
   run time. So a schema change in smarter can make this repository's checks fail without any change here (this

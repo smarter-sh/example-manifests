@@ -29,7 +29,7 @@ work. This file holds only what applies to nearly every task.
    yourself before you finish: `make check`, or on the changed files only (see Common commands). `make init`
    once, if `venv/` is missing.
 6. **The platform is the source of truth for a manifest's fields.** Each kind's JSON Schema and example manifest
-   are published by the platform, in `smarter/smarter/apps/api/v1/contract/sam/<Kind>.schema.json` and
+   are published by the platform, in `smarter/smarter/apps/backoffice/api/v1/contract/sam/<Kind>.schema.json` and
    `<Kind>.example.json` of smarter-sh/smarter. A local checkout usually sits next to this one, at
    `../smarter`. Never invent a field.
 7. **Don't add or change anything in `scripts/` unless the user asks.** A listed script runs on every Smarter
@@ -72,7 +72,7 @@ git diff --name-only | xargs venv/bin/pre-commit run --files
   remove or rename a manifest.
 - **Removing or renaming a manifest doesn't delete the resource** on platforms that already applied it. Say so in
   your summary: the old one is retired in smarter-sh/smarter, in `RETIRED_EXAMPLES`
-  (`smarter/smarter/apps/account/management/commands/delete_retired_examples.py`).
+  (`smarter/smarter/apps/frontoffice/platform_admin/management/commands/delete_retired_examples.py`).
 
 ## Definition of done
 

@@ -10,7 +10,7 @@ description: Use when adding, changing, renaming or removing an example manifest
 1. **Read the newest two or three manifests of the same kind** in its folder under `smarter/` (`git log --format='%ad %s' -- <folder>`
    shows which), and the folder's README.
 2. **Read the kind's schema and example** in the platform:
-   `../smarter/smarter/smarter/apps/api/v1/contract/sam/<Kind>.schema.json` and `<Kind>.example.json`. Use only
+   `../smarter/smarter/smarter/apps/backoffice/api/v1/contract/sam/<Kind>.schema.json` and `<Kind>.example.json`. Use only
    the fields the schema lists, with their types. If `../smarter` is missing, read them on GitHub.
 3. For an LLMClient that lists plugins, MCPClients or Guardrails, check that each one it names exists in this
    repository, or is built into the platform.
@@ -61,5 +61,5 @@ every `$` in a template you touch.
 
 Applying never deletes, so the old resource stays on every platform that applied it. Say so in your summary, and
 tell the user it needs an entry in `RETIRED_EXAMPLES`
-(`smarter/smarter/apps/account/management/commands/delete_retired_examples.py` in smarter-sh/smarter). Check that
+(`smarter/smarter/apps/frontoffice/platform_admin/management/commands/delete_retired_examples.py` in smarter-sh/smarter). Check that
 nothing else here names it: `grep -rn '<old_name>' smarter/`
