@@ -1,6 +1,6 @@
 ---
 apiVersion: smarter.sh/v1
-kind: Plugin
+kind: StaticPlugin
 metadata:
   name: everlasting_gobstopper
   pluginClass: static

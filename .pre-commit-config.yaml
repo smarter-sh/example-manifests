@@ -122,11 +122,11 @@ repos:
           - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/MCPClient.schema.json
       - id: check-jsonschema
         require_serial: true
-        name: validate Plugin manifests
+        name: validate StaticPlugin manifests
         files: ^smarter/plugins/static/.*\.ya?ml$
         args:
           - --schemafile
-          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/Plugin.schema.json
+          - https://raw.githubusercontent.com/smarter-sh/smarter/main/smarter/smarter/apps/backoffice/api/v1/contract/sam/StaticPlugin.schema.json
       - id: check-jsonschema
         require_serial: true
         name: validate SkillPlugin manifests

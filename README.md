@@ -39,7 +39,7 @@ The manifests are in [`smarter/`](smarter/), one folder per kind. Each folder ha
 | [`smarter/llmhost-computes/`](smarter/llmhost-computes/)         | `LLMHostCompute`    | The kinds of node that self-hosted models run on, from a small CPU node to eight H100s             |     7 |
 | [`smarter/llmhosts/`](smarter/llmhosts/)                         | `LLMHost`           | Self-hosted open-weight models, on every inference engine that Smarter supports                    |    24 |
 | [`smarter/mcp-clients/`](smarter/mcp-clients/)                   | `MCPClient`         | Popular remote MCP servers, and the platform's own MCPServer (templates)                          |    29 |
-| [`smarter/plugins/static/`](smarter/plugins/static/)             | `Plugin`            | Plugins that answer from data in the manifest                                                      |     3 |
+| [`smarter/plugins/static/`](smarter/plugins/static/)             | `StaticPlugin`      | Plugins that answer from data in the manifest                                                      |     3 |
 | [`smarter/plugins/skill/`](smarter/plugins/skill/)               | `SkillPlugin`       | Skills: code review, meeting notes, SQL analysis, PDF files, and more                              |     7 |
 | [`smarter/plugins/websearch/`](smarter/plugins/websearch/)       | `WebsearchPlugin`   | Web search and web page reading                                                                    |     7 |
 | [`smarter/plugins/image-search/`](smarter/plugins/image-search/) | `ImageSearchPlugin` | Image search: photographs, diagrams, SVGs, and kid-friendly images                                 |     5 |

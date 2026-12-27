@@ -4,7 +4,7 @@ Example plugins, one folder per kind:
 
 | Folder                           | Kind                | What's there                                                       |
 | -------------------------------- | ------------------- | ------------------------------------------------------------------ |
-| [`static/`](static/)             | `Plugin`            | Plugins that answer from data in the manifest itself               |
+| [`static/`](static/)             | `StaticPlugin`      | Plugins that answer from data in the manifest itself               |
 | [`skill/`](skill/)               | `SkillPlugin`       | Skills: instructions that the LLM loads when a task calls for them |
 | [`websearch/`](websearch/)       | `WebsearchPlugin`   | Web search and web page reading, through Brave Search or Tavily    |
 | [`image-search/`](image-search/) | `ImageSearchPlugin` | Image search: photographs, diagrams, SVGs, and kid-friendly images |
